@@ -1,0 +1,68 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Markdown to HTML Output</title></head><body><h1>Elementa Wallet</h1>
+<p>A secure, decentralized wallet for the Elementa Protocol, featuring Proof-of-Work mining simulation, mineral minting, and staking.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Secure Vault</strong>: PIN-protected encrypted key storage using Argon2 and ChaCha20Poly1305</li>
+<li><strong>Multi-Asset Support</strong>: ERC-20 (EATH) and ERC-1155 (Minerals) tokens</li>
+<li><strong>Staking &amp; Decay</strong>: Uranium staking with inactivity penalties</li>
+<li><strong>Transaction Signing</strong>: Legacy and EIP-1559 transaction support</li>
+<li><strong>Biometric Authentication</strong>: WebAuthn integration for enhanced security</li>
+<li><strong>Audit Logging</strong>: Tamper-proof activity logs</li>
+</ul>
+<h2>Project Structure</h2>
+<ul>
+<li><code>frontend/</code>: React/TypeScript app with Vite, Zustand state management</li>
+<li><code>backend/</code>: Hardhat project with Solidity contracts</li>
+<li><code>core-rust/</code>: Rust cryptographic library for key management and signing</li>
+<li><code>wasm/</code>: WebAssembly bindings for browser integration</li>
+<li><code>docs/</code>: Documentation and guides</li>
+</ul>
+<h2>Setup</h2>
+<h3>Prerequisites</h3>
+<ul>
+<li>Node.js 18+ (LTS recommended)</li>
+<li>Rust 1.70+</li>
+<li>Hardhat (installed via npm)</li>
+</ul>
+<h3>Installation</h3>
+<ol>
+<li>
+<p>Clone the repo</p>
+</li>
+<li>
+<p>Install dependencies:</p>
+<pre><code class="language-bash">cd backend &amp;&amp; npm install
+cd ../frontend &amp;&amp; npm install
+cd ../core-rust &amp;&amp; cargo build
+cd ../wasm &amp;&amp; wasm-pack build --target web
+</code></pre>
+</li>
+<li>
+<p>Deploy contracts:</p>
+<pre><code class="language-bash">cd backend
+npx hardhat node  # Start local network
+npx hardhat run scripts/deploy_protocol.js --network localhost
+</code></pre>
+</li>
+<li>
+<p>Start frontend:</p>
+<pre><code class="language-bash">cd frontend
+npm run dev
+</code></pre>
+</li>
+</ol>
+<h2>Testing</h2>
+<ul>
+<li>Unit tests: <code>cd backend &amp;&amp; npx hardhat test</code></li>
+<li>E2E tests: <code>cd frontend &amp;&amp; npm run test:e2e</code></li>
+<li>Rust tests: <code>cd core-rust &amp;&amp; cargo test</code></li>
+</ul>
+<h2>Security</h2>
+<ul>
+<li>Keys are encrypted with PIN-derived keys</li>
+<li>All sensitive data uses zeroize for memory wiping</li>
+<li>Contracts follow OpenZeppelin best practices</li>
+</ul>
+<h2>License</h2>
+<p>MIT</p>
+</body></html>
